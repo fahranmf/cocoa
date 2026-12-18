@@ -1,0 +1,16 @@
+experiment:
+  id: E3
+  name: mobilenetv2_cbam_mcsdr
+
+model:
+  variant: cbam
+
+loss:
+  ce_weighting: none
+  mcsdr:
+    enabled: true
+    weighting: minority
+    lambda: 0.05
+    alpha: 0.5
+    delta_min: 0.05
+    delta_max: 0.25

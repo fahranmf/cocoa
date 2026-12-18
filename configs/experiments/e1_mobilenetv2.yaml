@@ -1,0 +1,16 @@
+experiment:
+  id: E1
+  name: mobilenetv2
+
+model:
+  variant: baseline
+
+loss:
+  ce_weighting: none
+  mcsdr:
+    enabled: false
+    weighting: minority
+    lambda: 0.05
+    alpha: 0.5
+    delta_min: 0.05
+    delta_max: 0.25

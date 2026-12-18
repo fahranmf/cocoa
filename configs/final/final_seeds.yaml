@@ -1,0 +1,6 @@
+base_configs:
+  - configs/experiments/e1_mobilenetv2.yaml
+  - configs/experiments/e2_mobilenetv2_cbam.yaml
+  - configs/experiments/e3_mobilenetv2_cbam_mcsdr.yaml
+seeds: [42, 123, 2024]
+final: true

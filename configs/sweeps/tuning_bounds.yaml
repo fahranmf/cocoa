@@ -1,0 +1,8 @@
+base_config: configs/experiments/e3_mobilenetv2_cbam_mcsdr.yaml
+mode: bounds_from_validation_distribution
+seeds: [42]
+final: false
+default_bounds: [0.05, 0.25]
+quantile_pairs:
+  - [0.25, 0.75]
+  - [0.10, 0.90]

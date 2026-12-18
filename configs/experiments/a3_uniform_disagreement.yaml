@@ -1,0 +1,16 @@
+experiment:
+  id: A3
+  name: cbam_uniform_disagreement
+
+model:
+  variant: cbam
+
+loss:
+  ce_weighting: none
+  mcsdr:
+    enabled: true
+    weighting: uniform
+    lambda: 0.05
+    alpha: 0.5
+    delta_min: 0.05
+    delta_max: 0.25
