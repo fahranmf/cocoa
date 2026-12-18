@@ -161,9 +161,11 @@ atau membaca artefak test.
 - Import notebook `01`–`05` dari repo (misalnya melalui **File → Import
   Notebook**) atau salin selnya ke notebook Kaggle, lalu jalankan berurutan.
 - Sel bootstrap pada notebook mencari `notebooks/_bootstrap.py` di
-  `/kaggle/input/*/notebooks/` dan menambahkan `src/` ke `sys.path`. Workspace
-  otomatis menjadi `/kaggle/working/cocoa-artifacts`, dan lokasi raw dataset
-  di-set lewat `COCOA_DATA_ROOT`.
+  `/kaggle/input` hingga 4 level (mendukung `/kaggle/input/<dataset>/...`
+  maupun mount bertingkat `/kaggle/input/datasets/<user>/<dataset>/...`) dan
+  menambahkan `src/` ke `sys.path`. Workspace otomatis menjadi
+  `/kaggle/working/cocoa-artifacts`, dan lokasi raw dataset di-set lewat
+  `COCOA_DATA_ROOT` (secara otomatis atau manual lewat environment variable).
 
 ### 3. Urutan Notebook
 
@@ -195,11 +197,11 @@ Langkah membawa artefak ke sesi berikutnya:
 2. Pada sesi berikutnya, attach dataset `cocoa-raw`, `cocoa-code`, dan
    snapshot `cocoa-artifacts-vN` ke notebook.
 3. Sel bootstrap notebook 02–05 memanggil `restore_snapshot()` yang mencari
-   folder snapshot di `/kaggle/input/*/{manifests,runs}` (dan pola satu/tiga
-   level), lalu menyalin file ke `/kaggle/working/cocoa-artifacts` tanpa
-   menimpa file yang sudah ada. Jika posisi snapshot berbeda, set environment
-   variable `COCOA_SNAPSHOT_DIR` ke folder yang berisi `manifests/`, `runs/`,
-   `configs/`, dan `reports/`.
+   folder snapshot di `/kaggle/input` hingga 4 level (termasuk
+   `/kaggle/input/datasets/<user>/<dataset>/{manifests,runs}`), lalu menyalin
+   file ke `/kaggle/working/cocoa-artifacts` tanpa menimpa file yang sudah ada.
+   Jika posisi snapshot berbeda, set environment variable `COCOA_SNAPSHOT_DIR`
+   ke folder yang berisi `manifests/`, `runs/`, `configs/`, dan `reports/`.
 4. Jalankan notebook dari atas. Notebook 04/05 akan melanjutkan run yang belum
    selesai.
 

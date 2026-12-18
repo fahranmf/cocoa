@@ -24,16 +24,44 @@ def _kaggle_input() -> Path:
     return Path("/kaggle/input")
 
 
-def _kaggle_matches(patterns: tuple[str, ...]) -> list[Path]:
-    root = _kaggle_input()
-    if not root.is_dir():
+def _kaggle_search(
+    relative: str,
+    root: str | Path | None = None,
+    max_depth: int = 4,
+) -> list[Path]:
+    """Find ``relative`` under ``/kaggle/input`` at depths 1..``max_depth``.
+
+    Kaggle mounts datasets either directly (``/kaggle/input/<dataset>``) or
+    nested (``/kaggle/input/datasets/<user>/<dataset>``), so a fixed-depth
+    glob is not enough.
+    """
+    base = _kaggle_input() if root is None else Path(root)
+    if not base.is_dir():
         return []
     matches: list[Path] = []
-    for pattern in patterns:
-        for path in sorted(root.glob(pattern)):
+    for depth in range(1, max_depth + 1):
+        pattern = "/".join(["*"] * depth + [relative])
+        for path in sorted(base.glob(pattern)):
             if path not in matches:
                 matches.append(path)
     return matches
+
+
+def _kaggle_dirs(
+    root: str | Path | None = None,
+    max_depth: int = 4,
+) -> list[Path]:
+    """Return all directories under the Kaggle input root up to ``max_depth``."""
+    base = _kaggle_input() if root is None else Path(root)
+    if not base.is_dir():
+        return []
+    dirs: list[Path] = []
+    for depth in range(1, max_depth + 1):
+        pattern = "/".join(["*"] * depth)
+        for path in sorted(base.glob(pattern)):
+            if path.is_dir() and path not in dirs:
+                dirs.append(path)
+    return dirs
 
 
 def _candidate_base_dirs() -> list[Path]:
@@ -46,19 +74,20 @@ def _candidate_base_dirs() -> list[Path]:
     return dirs
 
 
-def find_code_root() -> Path | None:
-    env_root = os.environ.get("COCOA_CODE_ROOT")
-    if env_root:
-        candidate = Path(env_root).expanduser()
-        for package_parent in (candidate / "src", candidate):
-            if (package_parent / "cocoa_mcsdr").is_dir():
-                return candidate.resolve()
-    for base in _candidate_base_dirs():
-        if (base / "src" / "cocoa_mcsdr").is_dir():
-            return base
-    for package_dir in _kaggle_matches(
-        ("*/src/cocoa_mcsdr", "*/*/src/cocoa_mcsdr", "*/cocoa_mcsdr", "*/*/cocoa_mcsdr")
-    ):
+def find_code_root(kaggle_root: str | Path | None = None) -> Path | None:
+    if kaggle_root is None:
+        env_root = os.environ.get("COCOA_CODE_ROOT")
+        if env_root:
+            candidate = Path(env_root).expanduser()
+            for package_parent in (candidate / "src", candidate):
+                if (package_parent / "cocoa_mcsdr").is_dir():
+                    return candidate.resolve()
+        for base in _candidate_base_dirs():
+            if (base / "src" / "cocoa_mcsdr").is_dir():
+                return base
+    package_dirs = _kaggle_search("src/cocoa_mcsdr", root=kaggle_root)
+    package_dirs += _kaggle_search("cocoa_mcsdr", root=kaggle_root)
+    for package_dir in package_dirs:
         if package_dir.is_dir():
             if package_dir.parent.name == "src":
                 return package_dir.parent.parent.resolve()
@@ -80,23 +109,22 @@ def _looks_like_raw_dataset(path: Path) -> bool:
     return path.is_dir() and all((path / name).is_dir() for name in CLASS_DIRS)
 
 
-def find_data_root() -> Path | None:
-    env_value = os.environ.get("COCOA_DATA_ROOT")
-    if env_value:
-        candidate = Path(env_value).expanduser()
-        if candidate.is_dir():
-            return candidate.resolve()
-    for base in _candidate_base_dirs():
-        candidate = base / "cocoa_dataset"
-        if candidate.is_dir():
-            return candidate.resolve()
-    for candidate in _kaggle_matches(
-        ("*/cocoa_dataset", "*/*/cocoa_dataset", "cocoa_dataset")
-    ):
+def find_data_root(kaggle_root: str | Path | None = None) -> Path | None:
+    if kaggle_root is None:
+        env_value = os.environ.get("COCOA_DATA_ROOT")
+        if env_value:
+            candidate = Path(env_value).expanduser()
+            if candidate.is_dir():
+                return candidate.resolve()
+        for base in _candidate_base_dirs():
+            candidate = base / "cocoa_dataset"
+            if candidate.is_dir():
+                return candidate.resolve()
+    for candidate in _kaggle_search("cocoa_dataset", root=kaggle_root):
         if candidate.is_dir():
             return candidate.resolve()
     # Dataset Kaggle yang di-upload langsung berisi folder kelas di root-nya.
-    for candidate in _kaggle_matches(("*", "*/*")):
+    for candidate in _kaggle_dirs(root=kaggle_root):
         if _looks_like_raw_dataset(candidate):
             return candidate.resolve()
     return None
@@ -123,9 +151,7 @@ def _snapshot_dirs() -> list[Path]:
     if env_dir and Path(env_dir).expanduser().is_dir():
         candidates.append(Path(env_dir).expanduser().resolve())
     for marker in ("manifests", "runs"):
-        for directory in _kaggle_matches(
-            (f"*/{marker}", f"*/*/{marker}", f"*/*/*/{marker}")
-        ):
+        for directory in _kaggle_search(marker):
             if directory.is_dir():
                 parent = directory.parent.resolve()
                 if parent not in candidates:

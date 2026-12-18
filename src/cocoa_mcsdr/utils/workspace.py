@@ -36,16 +36,18 @@ def resolve_workspace(override: str | Path | None = None) -> Path:
     return (default_repo_root() / "artifacts").resolve()
 
 
-def _kaggle_dataset_candidates(folder_name: str) -> list[Path]:
-    root = Path("/kaggle/input")
+def _kaggle_dataset_candidates(
+    folder_name: str,
+    root: str | Path | None = None,
+    max_depth: int = 4,
+) -> list[Path]:
+    base = Path("/kaggle/input") if root is None else Path(root)
     candidates: list[Path] = []
-    if not root.exists():
+    if not base.exists():
         return candidates
-    direct = root / folder_name
-    if direct.exists():
-        candidates.append(direct)
-    for pattern in (f"*/{folder_name}", f"*/*/{folder_name}"):
-        for path in sorted(root.glob(pattern)):
+    for depth in range(1, max_depth + 1):
+        pattern = "/".join(["*"] * depth + [folder_name])
+        for path in sorted(base.glob(pattern)):
             if path.is_dir() and path not in candidates:
                 candidates.append(path)
     return candidates
@@ -75,7 +77,11 @@ def resolve_data_root(
             return candidate.resolve()
     for candidate in _kaggle_dataset_candidates("cocoa_dataset"):
         return candidate.resolve()
-    searched = [str(repo / "cocoa_dataset"), str(Path.cwd() / "cocoa_dataset"), "/kaggle/input/*/cocoa_dataset"]
+    searched = [
+        str(repo / "cocoa_dataset"),
+        str(Path.cwd() / "cocoa_dataset"),
+        "/kaggle/input/**/cocoa_dataset (up to 4 levels)",
+    ]
     raise FileNotFoundError(
         "Raw dataset directory 'cocoa_dataset' not found. Searched: " + ", ".join(searched)
     )
