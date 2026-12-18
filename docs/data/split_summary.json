@@ -1,0 +1,145 @@
+{
+  "checksums": {
+    "clean_manifest.csv": "3bd18e5389ef72391a1fa2dc6e9806cc6b30670fec9074a76d1f4623f8a45558",
+    "test.csv": "d9691712ab8d568549e4e336c23ce952e6886e3a3b3fa4ebd71503efdd651a13",
+    "train.csv": "5969a386bbb5556a813c16e2512f4ac0e0866e79ff7fa983a9dfbb9d68bf925a",
+    "val.csv": "3e8470c36ee0862d6baf703b8856111e00fe6feddf6ba82fc893dc20d155ecd2"
+  },
+  "config": {
+    "phash_threshold": 4,
+    "session_gap_minutes": 10.0,
+    "split_ratio": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "split_seed": 42
+  },
+  "errors": [],
+  "group_counts": {
+    "test": 143,
+    "train": 1654,
+    "val": 143
+  },
+  "leaking_groups": [],
+  "per_class_counts": {
+    "black_pod_rot": {
+      "test": 209,
+      "train": 978,
+      "val": 210
+    },
+    "healthy": {
+      "test": 229,
+      "train": 1070,
+      "val": 230
+    },
+    "monilia": {
+      "test": 137,
+      "train": 513,
+      "val": 115
+    }
+  },
+  "per_class_deviation_pp": {
+    "black_pod_rot": {
+      "test": -0.03937007874015741,
+      "train": 0.007158196134568584,
+      "val": 0.0322118826055835
+    },
+    "healthy": {
+      "test": -0.022890778286461355,
+      "train": -0.01962066710268573,
+      "val": 0.04251144538914353
+    },
+    "monilia": {
+      "test": 2.908496732026144,
+      "train": -2.941176470588232,
+      "val": 0.03267973856209139
+    }
+  },
+  "per_class_percentages": {
+    "black_pod_rot": {
+      "test": 14.960629921259843,
+      "train": 70.00715819613457,
+      "val": 15.032211882605583
+    },
+    "healthy": {
+      "test": 14.977109221713539,
+      "train": 69.98037933289731,
+      "val": 15.042511445389144
+    },
+    "monilia": {
+      "test": 17.908496732026144,
+      "train": 67.05882352941177,
+      "val": 15.032679738562091
+    }
+  },
+  "seed": 42,
+  "source_distribution": {
+    "ID": {
+      "test": 7,
+      "train": 162,
+      "val": 23
+    },
+    "bryan": {
+      "test": 194,
+      "train": 175,
+      "val": 226
+    },
+    "cocoa3": {
+      "test": 23,
+      "train": 576,
+      "val": 27
+    },
+    "monilia": {
+      "test": 0,
+      "train": 367,
+      "val": 0
+    },
+    "nyarko": {
+      "test": 344,
+      "train": 1100,
+      "val": 277
+    },
+    "serrano": {
+      "test": 7,
+      "train": 181,
+      "val": 2
+    }
+  },
+  "split_counts": {
+    "test": 575,
+    "train": 2561,
+    "val": 555
+  },
+  "split_percentages": {
+    "test": 15.578434028718505,
+    "train": 69.38499051747493,
+    "val": 15.036575453806556
+  },
+  "targets": {
+    "test": {
+      "black_pod_rot": 209,
+      "healthy": 229,
+      "monilia": 115
+    },
+    "train": {
+      "black_pod_rot": 978,
+      "healthy": 1070,
+      "monilia": 535
+    },
+    "val": {
+      "black_pod_rot": 210,
+      "healthy": 230,
+      "monilia": 115
+    }
+  },
+  "tolerance_class_pp": 5.0,
+  "tolerance_total_pp": 2.0,
+  "total": 3691,
+  "total_deviation_pp": {
+    "test": 0.5784340287185046,
+    "train": -0.6150094825250676,
+    "val": 0.03657545380655591
+  },
+  "valid": true
+}

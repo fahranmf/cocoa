@@ -1,0 +1,286 @@
+{
+  "cleaning": {
+    "before_per_class": {
+      "black_pod_rot": 1694,
+      "healthy": 1807,
+      "monilia": 770
+    },
+    "before_total": 4271,
+    "clean_per_class": {
+      "black_pod_rot": 1397,
+      "healthy": 1529,
+      "monilia": 765
+    },
+    "clean_total": 3691,
+    "excluded_by_reason": {
+      "exact_duplicate": 381,
+      "label_conflict": 2,
+      "near_duplicate": 197
+    },
+    "excluded_per_class": {
+      "black_pod_rot": 297,
+      "healthy": 278,
+      "monilia": 5
+    },
+    "excluded_total": 580
+  },
+  "config": {
+    "phash_threshold": 4,
+    "session_gap_minutes": 10.0
+  },
+  "grouping": {
+    "group_count": 1940,
+    "group_size_distribution": {
+      "1": 1326,
+      "10": 1,
+      "120": 1,
+      "13": 1,
+      "14": 2,
+      "185": 1,
+      "19": 2,
+      "2": 371,
+      "22": 1,
+      "23": 3,
+      "3": 137,
+      "30": 1,
+      "36": 2,
+      "4": 60,
+      "40": 1,
+      "41": 1,
+      "5": 10,
+      "6": 2,
+      "62": 1,
+      "65": 1,
+      "7": 7,
+      "8": 6,
+      "9": 2
+    },
+    "groups_per_source": {
+      "ID": 157,
+      "bryan": 59,
+      "cocoa3": 612,
+      "monilia": 54,
+      "nyarko": 912,
+      "serrano": 146
+    },
+    "largest_group_size": 185,
+    "multi_class_group_count": 52,
+    "multi_class_groups": [
+      "bryan:bryan_IMG:20240616T144147",
+      "bryan:bryan_IMG:20240617T103208",
+      "bryan:bryan_IMG:20240617T121559",
+      "bryan:bryan_IMG:20240617T125524",
+      "bryan:bryan_IMG:20240720T125436",
+      "bryan:bryan_IMG:20240720T132630",
+      "bryan:bryan_IMG:20240720T140325",
+      "bryan:bryan_IMG:20240721T102549",
+      "bryan:bryan_Image:20240727T080017",
+      "bryan:bryan_Image:20240912T034835",
+      "bryan:bryan_Image:20240924T083639",
+      "cocoa3:00011491",
+      "cocoa3:00011947",
+      "cocoa3:00012034",
+      "cocoa3:000183",
+      "nyarko:00011105",
+      "nyarko:00011179",
+      "nyarko:00011413",
+      "nyarko:0001145",
+      "nyarko:00011569",
+      "nyarko:00011699",
+      "nyarko:00011822",
+      "nyarko:00011880",
+      "nyarko:000177",
+      "nyarko:0001848",
+      "nyarko:0001913",
+      "nyarko:0001955",
+      "nyarko:11772",
+      "nyarko:11808",
+      "nyarko:11830",
+      "nyarko:11869",
+      "nyarko:1739",
+      "serrano:Fito102",
+      "serrano:Fito11",
+      "serrano:Fito39",
+      "serrano:Fito44",
+      "serrano:Fito47",
+      "serrano:Fito63",
+      "serrano:Fito77",
+      "serrano:Fito86",
+      "serrano:Fito9",
+      "serrano:Monilia27",
+      "serrano:Monilia28",
+      "serrano:Monilia3",
+      "serrano:Monilia31",
+      "serrano:Monilia4",
+      "serrano:Monilia6",
+      "serrano:Monilia67",
+      "serrano:Monilia7",
+      "serrano:Monilia8",
+      "serrano:Monilia87",
+      "serrano:Monilia88"
+    ],
+    "singleton_groups": 1326,
+    "top_groups": [
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240720T140325",
+        "size": 185
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240721T102549",
+        "size": 120
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20240227T103245",
+        "size": 65
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240617T103208",
+        "size": 62
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240720T132630",
+        "size": 41
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20240928T104910",
+        "size": 40
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240720T125436",
+        "size": 36
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20240227T085415",
+        "size": 36
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240617T121559",
+        "size": 30
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_IMG:20240617T125524",
+        "size": 23
+      },
+      {
+        "classes": "black_pod_rot,monilia",
+        "group_id": "bryan:bryan_Image:20240727T080017",
+        "size": 23
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20241010T141205",
+        "size": 23
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20240229T010940",
+        "size": 22
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20240928T101244",
+        "size": 19
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20241010T132929",
+        "size": 19
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20240226T152314",
+        "size": 14
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20241010T102340",
+        "size": 14
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20241010T130301",
+        "size": 13
+      },
+      {
+        "classes": "monilia",
+        "group_id": "monilia:monilia_m3_IMG:20241010T135503",
+        "size": 10
+      },
+      {
+        "classes": "black_pod_rot",
+        "group_id": "nyarko:11306",
+        "size": 9
+      }
+    ]
+  },
+  "per_class": {
+    "black_pod_rot": 1694,
+    "healthy": 1807,
+    "monilia": 770
+  },
+  "per_source": {
+    "ID": 192,
+    "bryan": 597,
+    "cocoa3": 661,
+    "monilia": 371,
+    "nyarko": 2260,
+    "serrano": 190
+  },
+  "phash_clusters": 3692,
+  "phash_conflict_groups": 1,
+  "phash_duplicate_excess": 579,
+  "phash_duplicate_files": 1075,
+  "phash_duplicate_groups": 496,
+  "phash_sensitivity": {
+    "0": {
+      "clusters_total": 3871,
+      "clusters_with_duplicates": 392,
+      "duplicate_excess": 400,
+      "largest_cluster": 3
+    },
+    "2": {
+      "clusters_total": 3817,
+      "clusters_with_duplicates": 429,
+      "duplicate_excess": 454,
+      "largest_cluster": 4
+    },
+    "4": {
+      "clusters_total": 3692,
+      "clusters_with_duplicates": 496,
+      "duplicate_excess": 579,
+      "largest_cluster": 6
+    },
+    "6": {
+      "clusters_total": 3476,
+      "clusters_with_duplicates": 578,
+      "duplicate_excess": 795,
+      "largest_cluster": 6
+    },
+    "8": {
+      "clusters_total": 3252,
+      "clusters_with_duplicates": 637,
+      "duplicate_excess": 1019,
+      "largest_cluster": 10
+    }
+  },
+  "phash_threshold": 4,
+  "readable": 4271,
+  "sha_conflict_groups": 0,
+  "sha_duplicate_excess": 381,
+  "sha_duplicate_files": 757,
+  "sha_duplicate_groups": 376,
+  "sha_unique_readable": 3890,
+  "total_files": 4271,
+  "unreadable": 0,
+  "unreadable_files": []
+}
