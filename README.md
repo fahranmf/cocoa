@@ -123,6 +123,18 @@ sampai evaluasi final.
 Ringkasan hasil audit/split data nyata yang dipakai di proyek ini ada di
 `docs/data/audit-split-summary.md` beserta salinan JSON ringkasannya.
 
+## Hasil Penelitian
+
+Ringkasan hasil akhir E1–E3, tuning, efisiensi, ablasi A1–A4, keterbatasan,
+dan verifikasi kriteria keberhasilan PRD ada di
+`docs/experiments/results.md`. Laporan mentah Notebook 04 dan 05 disalin ke
+`docs/experiments/reports/`.
+
+Dataset final yang dipakai eksperimen adalah versi 4.229 file (42 gambar
+Monilia berkualitas visual rendah dihapus manual sebelum pipeline final,
+menyisakan 3.650 file clean). Split resmi dari eksekusi Kaggle: train 2.539,
+validation 565, test 546.
+
 ### Smoke Test Lokal (CPU)
 
 Smoke test bukan hasil penelitian dan tidak boleh mengotori workspace utama.

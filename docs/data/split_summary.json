@@ -1,9 +1,9 @@
 {
   "checksums": {
-    "clean_manifest.csv": "3bd18e5389ef72391a1fa2dc6e9806cc6b30670fec9074a76d1f4623f8a45558",
-    "test.csv": "d9691712ab8d568549e4e336c23ce952e6886e3a3b3fa4ebd71503efdd651a13",
-    "train.csv": "5969a386bbb5556a813c16e2512f4ac0e0866e79ff7fa983a9dfbb9d68bf925a",
-    "val.csv": "3e8470c36ee0862d6baf703b8856111e00fe6feddf6ba82fc893dc20d155ecd2"
+    "clean_manifest.csv": "3bf9e8bc82290b852dae1c7cf5a71426d447b705dd5ca82a1160b4942017be2e",
+    "test.csv": "15c2b1cf1d44bb15b4be029d73b15c9b09e47b00366ce628b8d5d38623460aec",
+    "train.csv": "fdec2324d02580e44a6869291d7067eb32ea91326d6c1cf5d1e8a8d85ec62237",
+    "val.csv": "44d41b906061cee474b4c5dfa9222b5d5a0ec15e718fbcaabecf28c2c942b4f5"
   },
   "config": {
     "phash_threshold": 4,
@@ -17,129 +17,129 @@
   },
   "errors": [],
   "group_counts": {
-    "test": 143,
-    "train": 1654,
-    "val": 143
+    "test": 144,
+    "train": 1652,
+    "val": 142
   },
   "leaking_groups": [],
   "per_class_counts": {
     "black_pod_rot": {
-      "test": 209,
+      "test": 210,
       "train": 978,
       "val": 210
     },
     "healthy": {
       "test": 229,
       "train": 1070,
-      "val": 230
+      "val": 229
     },
     "monilia": {
-      "test": 137,
-      "train": 513,
-      "val": 115
+      "test": 107,
+      "train": 491,
+      "val": 126
     }
   },
   "per_class_deviation_pp": {
     "black_pod_rot": {
-      "test": -0.03937007874015741,
-      "train": 0.007158196134568584,
-      "val": 0.0322118826055835
+      "test": 0.021459227467811814,
+      "train": -0.042918454935616523,
+      "val": 0.021459227467811814
     },
     "healthy": {
-      "test": -0.022890778286461355,
-      "train": -0.01962066710268573,
-      "val": 0.04251144538914353
+      "test": -0.013089005235602968,
+      "train": 0.02617801047119883,
+      "val": -0.013089005235602968
     },
     "monilia": {
-      "test": 2.908496732026144,
-      "train": -2.941176470588232,
-      "val": 0.03267973856209139
+      "test": -0.22099447513812187,
+      "train": -2.1823204419889493,
+      "val": 2.403314917127073
     }
   },
   "per_class_percentages": {
     "black_pod_rot": {
-      "test": 14.960629921259843,
-      "train": 70.00715819613457,
-      "val": 15.032211882605583
+      "test": 15.021459227467812,
+      "train": 69.95708154506438,
+      "val": 15.021459227467812
     },
     "healthy": {
-      "test": 14.977109221713539,
-      "train": 69.98037933289731,
-      "val": 15.042511445389144
+      "test": 14.986910994764397,
+      "train": 70.0261780104712,
+      "val": 14.986910994764397
     },
     "monilia": {
-      "test": 17.908496732026144,
-      "train": 67.05882352941177,
-      "val": 15.032679738562091
+      "test": 14.779005524861878,
+      "train": 67.81767955801105,
+      "val": 17.403314917127073
     }
   },
   "seed": 42,
   "source_distribution": {
     "ID": {
-      "test": 7,
-      "train": 162,
-      "val": 23
+      "test": 9,
+      "train": 163,
+      "val": 20
     },
     "bryan": {
-      "test": 194,
-      "train": 175,
-      "val": 226
+      "test": 201,
+      "train": 151,
+      "val": 208
     },
     "cocoa3": {
-      "test": 23,
-      "train": 576,
-      "val": 27
+      "test": 35,
+      "train": 562,
+      "val": 28
     },
     "monilia": {
-      "test": 0,
-      "train": 367,
+      "test": 10,
+      "train": 351,
       "val": 0
     },
     "nyarko": {
-      "test": 344,
-      "train": 1100,
-      "val": 277
+      "test": 288,
+      "train": 1130,
+      "val": 304
     },
     "serrano": {
-      "test": 7,
-      "train": 181,
-      "val": 2
+      "test": 3,
+      "train": 182,
+      "val": 5
     }
   },
   "split_counts": {
-    "test": 575,
-    "train": 2561,
-    "val": 555
+    "test": 546,
+    "train": 2539,
+    "val": 565
   },
   "split_percentages": {
-    "test": 15.578434028718505,
-    "train": 69.38499051747493,
-    "val": 15.036575453806556
+    "test": 14.95890410958904,
+    "train": 69.56164383561644,
+    "val": 15.479452054794521
   },
   "targets": {
     "test": {
-      "black_pod_rot": 209,
+      "black_pod_rot": 210,
       "healthy": 229,
-      "monilia": 115
+      "monilia": 108
     },
     "train": {
       "black_pod_rot": 978,
       "healthy": 1070,
-      "monilia": 535
+      "monilia": 507
     },
     "val": {
       "black_pod_rot": 210,
-      "healthy": 230,
-      "monilia": 115
+      "healthy": 229,
+      "monilia": 109
     }
   },
   "tolerance_class_pp": 5.0,
   "tolerance_total_pp": 2.0,
-  "total": 3691,
+  "total": 3650,
   "total_deviation_pp": {
-    "test": 0.5784340287185046,
-    "train": -0.6150094825250676,
-    "val": 0.03657545380655591
+    "test": -0.04109589041095951,
+    "train": -0.4383561643835634,
+    "val": 0.47945205479452113
   },
   "valid": true
 }
